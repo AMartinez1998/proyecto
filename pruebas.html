@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasaporte Animado</title>
+<style>
+  /* Contenedor que centra el pasaporte */
+  .pasaporte-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pasaporte {
+    position: relative;
+    width: 250px;   /* ancho ajustado */
+    height: 380px;  /* alto ajustado */
+    perspective: 1000px;
+  }
+
+  .cubierta, .interior, .sello {
+    position: absolute;
+    height: 100%;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Cubierta cerrada */
+  .cubierta {
+    width: 100%;
+    background-image: url('cerrado.webp');
+    transform-origin: left;
+    transition: transform 1s ease, opacity 0.5s ease;
+    z-index: 3;
+    opacity: 1;
+  }
+
+  /* Interior abierto, doble ancho */
+  .interior {
+    width: 200%;
+    top: 0;
+    left: -50%;
+    background-image: url('abierto.webp');
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.1s ease 1s;
+  }
+
+  /* Sello */
+  .sello {
+    width: 80px;
+    height: 80px;
+    background-image: url('sello.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: 50%;
+    left: 92%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 4;
+    transition: transform 0.5s ease 1.2s;
+  }
+
+  /* Hover: abrir pasaporte */
+  .pasaporte:hover .cubierta {
+    transform: rotateY(-160deg);
+    opacity: 0;
+  }
+
+  .pasaporte:hover .interior {
+    opacity: 1;
+  }
+
+  .pasaporte:hover .sello {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Mouse out: ocultar sello y volver cubierta */
+  .pasaporte:not(:hover) .sello {
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+  }
+
+  .pasaporte:not(:hover) .interior {
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  .pasaporte:not(:hover) .cubierta {
+    transform: rotateY(0deg);
+    opacity: 1;
+    transition: transform 1s ease 0.5s, opacity 0.5s ease 0.5s;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="pasaporte-contenedor">
+  <div class="pasaporte">
+    <div class="interior"></div>
+    <div class="cubierta"></div>
+    <div class="sello"></div>
+  </div>
+</div>
+
+</body>
+</html>
